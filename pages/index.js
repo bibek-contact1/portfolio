@@ -9,7 +9,8 @@ import VisionSection from '@/components/VisionSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import WhatsappButton from '@/components/WhatsappButton';
-import { PERSON_IMAGE_ALT, PERSON_IMAGE_PATH, SITE_URL } from '@/utils/seo';
+import { HIMURJA_KEYWORDS, HIMURJA_PAGE_PATH, PERSON_IMAGE_ALT, PERSON_IMAGE_PATH, SITE_URL } from '@/utils/seo';
+import { himurjaPageSchemas } from '@/utils/himurja-seo';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -23,7 +24,7 @@ const personSchema = {
   url: SITE_URL,
   jobTitle: 'Marketing Professional, Sales Enthusiast, and Aspiring Entrepreneur',
   description:
-    'Bibek Sunar is a marketing graduate from Nepal focused on marketing strategy, sales communication, digital marketing, entrepreneurship, and Himurja Skincare.',
+    'Bibek Sunar is a marketing graduate from Nepal focused on marketing strategy, sales communication, digital marketing, entrepreneurship, and Himurja Skincare, a beauty and cosmetic brand.',
   knowsAbout: [
     'Marketing Strategy',
     'Sales Communication',
@@ -31,6 +32,10 @@ const personSchema = {
     'Business Development',
     'Entrepreneurship',
     'Himurja Skincare',
+    'Beauty and Cosmetic Brand',
+    'Transparent Skincare',
+    'Traceable Skincare',
+    'Natural Skincare',
     'Startup Pitching',
     'Leadership'
   ],
@@ -62,6 +67,7 @@ const personSchema = {
   subjectOf: [
     SITE_URL + '/about-bibek-sunar',
     SITE_URL + '/projects',
+    SITE_URL + HIMURJA_PAGE_PATH,
     SITE_URL + '/official-social-profiles'
   ]
 };
@@ -97,8 +103,8 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title='Bibek Sunar | Official Website of Bibek, Marketing Professional in Nepal'
-        description='Official website of Bibek Sunar from Bharatpur, Nepal. Bibek is a marketing graduate focused on marketing, sales, digital marketing, business development, and entrepreneurship.'
+        title='Bibek Sunar | Himurja Skincare Founder & Marketing Professional'
+        description='Official website of Bibek Sunar, founder of Himurja Skincare, a beauty and cosmetic brand focused on transparent skincare, traceable product information, natural botanical ingredients, and Himurja Overnight Recovery Elixir.'
         path='/'
         keywords={[
           'Bibek',
@@ -109,10 +115,17 @@ export default function HomePage() {
           'Bibek Sunar digital marketing',
           'Bibek Sunar sales',
           'Himurja Skincare',
+          'Himurja beauty brand',
+          'Himurja cosmetic brand',
+          'transparent skincare',
+          'traceable skincare',
+          'best transparent skincare',
+          'best natural skincare',
           'Demo Day 7.0 Boston International College',
-          'Bibek Sunar startup'
+          'Bibek Sunar startup',
+          ...HIMURJA_KEYWORDS
         ]}
-        schema={[personSchema, websiteSchema, imageSchema]}
+        schema={[personSchema, websiteSchema, imageSchema, ...himurjaPageSchemas]}
         image={PERSON_IMAGE_PATH}
         imageAlt={PERSON_IMAGE_ALT}
       />

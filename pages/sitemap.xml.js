@@ -1,5 +1,12 @@
 import { getAllPosts } from '@/lib/blog-store';
-import { PERSON_IMAGE_ALT, PERSON_IMAGE_PATH, SITE_URL } from '@/utils/seo';
+import {
+  HIMURJA_IMAGE_ALT,
+  HIMURJA_IMAGE_PATH,
+  HIMURJA_PAGE_PATH,
+  PERSON_IMAGE_ALT,
+  PERSON_IMAGE_PATH,
+  SITE_URL
+} from '@/utils/seo';
 
 function renderImages(images = []) {
   return images
@@ -35,6 +42,16 @@ export async function getServerSideProps({ res }) {
     title: 'Bibek Sunar official portrait',
     caption: PERSON_IMAGE_ALT
   };
+  const himurjaWinnerImage = {
+    loc: SITE_URL + HIMURJA_IMAGE_PATH,
+    title: 'Himurja Skincare beauty and cosmetic brand Demo Day 7.0 winner',
+    caption: HIMURJA_IMAGE_ALT
+  };
+  const himurjaStageImage = {
+    loc: SITE_URL + '/demo-day/stage-recognition.jpeg',
+    title: 'Himurja Skincare stage recognition at Demo Day 7.0',
+    caption: 'Himurja Skincare beauty and cosmetic brand receiving Demo Day 7.0 recognition at Boston International College'
+  };
   const staticUrls = [
     {
       loc: SITE_URL + '/',
@@ -43,15 +60,32 @@ export async function getServerSideProps({ res }) {
       priority: '1.0',
       images: [
         portraitImage,
-        {
-          loc: SITE_URL + '/demo-day/winner-trophy-with-bibek.jpeg',
-          title: 'Himurja Skincare Demo Day 7.0 winner',
-          caption: 'Bibek Sunar and Himurja Skincare winning Demo Day 7.0 at Boston International College'
-        }
+        himurjaWinnerImage,
+        himurjaStageImage
       ]
     },
     { loc: SITE_URL + '/about-bibek-sunar', lastmod: today, changefreq: 'monthly', priority: '0.9', images: [portraitImage] },
     { loc: SITE_URL + '/projects', lastmod: today, changefreq: 'monthly', priority: '0.9' },
+    {
+      loc: SITE_URL + HIMURJA_PAGE_PATH,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.95',
+      images: [
+        himurjaWinnerImage,
+        himurjaStageImage,
+        {
+          loc: SITE_URL + '/demo-day/bibek-winner-trophy.jpeg',
+          title: 'Bibek Sunar founder of Himurja Skincare',
+          caption: 'Bibek Sunar holding the Demo Day 7.0 winner trophy for Himurja Skincare'
+        },
+        {
+          loc: SITE_URL + '/demo-day/demo-day-group-photo.jpeg',
+          title: 'Demo Day 7.0 startup competition community',
+          caption: 'Himurja Skincare and Demo Day 7.0 participants at Boston International College'
+        }
+      ]
+    },
     { loc: SITE_URL + '/blog', lastmod: today, changefreq: 'weekly', priority: '0.9' },
     { loc: SITE_URL + '/official-social-profiles', lastmod: today, changefreq: 'monthly', priority: '0.8' }
   ];

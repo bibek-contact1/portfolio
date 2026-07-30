@@ -75,12 +75,12 @@ export const experiences = [
 
 export const projects = [
   {
-    title: 'Himurja Skincare - Transparent & Traceable Skincare Venture',
+    title: 'Himurja Skincare - Beauty & Cosmetic Brand',
     type: 'Startup Venture | Founder | Ongoing',
     image: '/demo-day/himurja-winner-cheque.jpeg',
-    summary: 'Building a low-batch botanical skincare brand focused on transparent sourcing, traceable product information, and recovery-supporting formulas.',
+    summary: 'Building Himurja as a beauty and cosmetic brand focused on transparent skincare, traceable product information, botanical ingredients, and recovery-supporting formulas.',
     bullets: [
-      'Developing Himurja Skincare around transparent and traceable skincare, so customers can understand what is inside each product and where key inputs come from.',
+      'Developing Himurja Skincare as a beauty and cosmetic brand built around transparent and traceable skincare, so customers can understand what is inside each product and where key inputs come from.',
       'Formulating with botanical ingredients only, with a focus on supporting skin recovery and repair.',
       'Planning product transparency around raw material details, origin information, test reports, COA, COO, MSDS, TDS, and other supporting documents.',
       'Producing in low batch quantities so customers can use fresher products with better batch-level visibility.',
@@ -94,9 +94,9 @@ export const achievements = [
     title: 'Himurja Skincare - Winner, Demo Day 7.0',
     type: 'Startup Competition | Boston International College | 2026',
     image: '/demo-day/himurja-winner-cheque.jpeg',
-    summary: 'Founder-led skincare startup recognized as the winner of Demo Day 7.0 at Boston International College.',
+    summary: 'Founder-led beauty and cosmetic brand recognized as the winner of Demo Day 7.0 at Boston International College.',
     bullets: [
-      'Founded Himurja Skincare and led the startup pitch as Bibek Sunar, Founder.',
+      'Founded Himurja Skincare and led the beauty and cosmetic brand pitch as Bibek Sunar, Founder.',
       'Worked with Mahendra Parajuli as COO and Sachin Silwal as R&D Head.',
       'Presented the venture in a competitive startup environment focused on validation, storytelling, and execution.',
       'Won Demo Day 7.0 with a skincare concept built around practical customer needs and long-term brand trust.'

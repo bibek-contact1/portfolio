@@ -1,6 +1,8 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { achievements, projects } from '@/utils/data';
+import { DEMO_DAY_VIDEO_URL, HIMURJA_FAQS, HIMURJA_TEAM } from '@/utils/himurja-seo';
 
 const gallery = [
   {
@@ -25,13 +27,6 @@ const gallery = [
   }
 ];
 
-const team = [
-  { name: 'Bibek Sunar', role: 'Founder' },
-  { name: 'Mahendra Parajuli', role: 'COO' },
-  { name: 'Sachin Silwal', role: 'R&D Head' }
-];
-
-const demoDayVideoUrl = 'https://www.facebook.com/reel/848954458029429/?rdid=WYqAyPw54ATxTvPR&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2F1cLeGofr5f%2F';
 const currentProject = projects[0];
 const demoDayAchievement = achievements[0];
 
@@ -55,7 +50,7 @@ export default function ProjectsAchievementsSection() {
         Himurja Skincare & Demo Day 7.0
       </motion.h2>
       <p className='section-subtitle max-w-3xl'>
-        My current startup project and its first major achievement, kept together so the venture story is easy to follow.
+        My current beauty and cosmetic brand project and its first major achievement, kept together so the Himurja story is easy to follow.
       </p>
 
       <div className='mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white/90 shadow-2xl shadow-slate-900/10 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80 sm:mt-10'>
@@ -93,6 +88,9 @@ export default function ProjectsAchievementsSection() {
               <p className='eyebrow mb-3'>Current project</p>
               <h3 className='text-xl font-semibold text-slate-900 dark:text-white'>{currentProject.title}</h3>
               <p className='mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base'>{currentProject.summary}</p>
+              <p className='mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base'>
+                Himurja is being developed for people looking for transparent skincare, traceable skincare, natural skincare, and cosmetic products that clearly explain their ingredients, batch details, and supporting product documents.
+              </p>
               {currentProject.bullets && (
                 <ul className='mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300'>
                   {currentProject.bullets.map((bullet) => (
@@ -103,6 +101,12 @@ export default function ProjectsAchievementsSection() {
                   ))}
                 </ul>
               )}
+              <Link
+                href='/himurja-skincare'
+                className='mt-5 inline-flex w-full items-center justify-center rounded-full border border-[#0f766e] px-5 py-3 text-sm font-bold text-[#0f766e] transition hover:bg-[#0f766e] hover:text-white sm:w-auto'
+              >
+                Explore Himurja Skincare
+              </Link>
             </div>
 
             <div className='rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950/40 sm:p-6'>
@@ -112,7 +116,7 @@ export default function ProjectsAchievementsSection() {
                 Demo Day 7.0 at Boston International College brought startup ideas into a competitive pitch environment where teams shared their business models, market thinking, and execution plans. Himurja Skincare stood out as a promising venture and earned the winner title for the program.
               </p>
               <a
-                href={demoDayVideoUrl}
+                href={DEMO_DAY_VIDEO_URL}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#0f766e] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#0f766e]/20 transition hover:bg-[#115e59] sm:w-auto'
@@ -122,7 +126,7 @@ export default function ProjectsAchievementsSection() {
             </div>
 
             <div className='grid gap-3 sm:grid-cols-3'>
-              {team.map((member) => (
+              {HIMURJA_TEAM.map((member) => (
                 <div key={member.name} className='rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-lg shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900/80'>
                   <p className='text-sm font-semibold text-slate-900 dark:text-white'>{member.name}</p>
                   <p className='mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-300'>{member.role}</p>
@@ -147,6 +151,18 @@ export default function ProjectsAchievementsSection() {
                   </figcaption>
                 </figure>
               ))}
+            </div>
+
+            <div className='rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/50 sm:p-6'>
+              <p className='eyebrow mb-3'>Himurja SEO focus</p>
+              <div className='grid gap-4 sm:grid-cols-2'>
+                {HIMURJA_FAQS.map((item) => (
+                  <article key={item.question}>
+                    <h4 className='text-sm font-bold text-slate-950 dark:text-white'>{item.question}</h4>
+                    <p className='mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300'>{item.answer}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>

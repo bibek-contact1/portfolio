@@ -18,6 +18,7 @@ export default function Footer() {
           <div className='mt-3 flex flex-wrap gap-3'>
             <Link href='/about-bibek-sunar' className='text-xs font-semibold text-[#f5c766] hover:underline dark:text-brand-400'>About</Link>
             <Link href='/projects' className='text-xs font-semibold text-[#f5c766] hover:underline dark:text-brand-400'>Experience</Link>
+            <Link href='/himurja-skincare' className='text-xs font-semibold text-[#f5c766] hover:underline dark:text-brand-400'>Himurja Skincare</Link>
             <Link href='/official-social-profiles' className='text-xs font-semibold text-[#f5c766] hover:underline dark:text-brand-400'>Official Profiles</Link>
           </div>
         </div>
