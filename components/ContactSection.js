@@ -1,4 +1,20 @@
 import { useState } from 'react';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
+import { ArrowRight, ArrowUpRight, Chat, Mail, MapPin, Phone } from '@/components/Icons';
+import { profile } from '@/utils/data';
+
+const channels = [
+  { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  ...profile.phones.map((phone) => ({
+    icon: Phone,
+    label: `Phone (${phone.label})`,
+    value: phone.display,
+    href: `tel:${phone.tel}`
+  })),
+  { icon: Chat, label: 'WhatsApp', value: profile.phones[0].display, href: profile.whatsapp, external: true },
+  { icon: MapPin, label: 'Location', value: profile.location }
+];
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -23,42 +39,107 @@ export default function ContactSection() {
   };
 
   return (
-    <section id='contact' className='mx-auto max-w-6xl px-6 py-20'>
-      <p className='section-kicker'>Connect</p>
-      <h2 className='section-title'>Contact Me</h2>
-      <p className='section-subtitle'>Ready to collaborate or discuss an opportunity? Send a message anytime.</p>
-      <div className='section-frame soft-grid mt-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]'>
-        <div className='space-y-4'>
-          <p className='text-lg font-semibold text-slate-900 dark:text-white'>Let&apos;s build something impactful.</p>
-          <p className='text-sm leading-relaxed text-slate-600 dark:text-slate-300'>
-            Share a challenge, a campaign idea, or a partnership opportunity. I reply within 24 hours.
-          </p>
-          <div className='space-y-2 text-sm text-slate-700 dark:text-slate-200'>
-            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> London, United Kingdom</p>
-            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> <a href='tel:+447344847781' className='hover:text-brand-600 hover:underline'>+44 7344 847781</a> <span className='text-slate-500 dark:text-slate-400'>(UK)</span></p>
-            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> <a href='tel:+9779845900042' className='hover:text-brand-600 hover:underline'>+977 9845900042</a> <span className='text-slate-500 dark:text-slate-400'>(Nepal)</span></p>
-            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> bibek.contact1@gmail.com</p>
-          </div>
-          <div className='flex gap-3 pt-2'>
-            <a className='subtle-pill hover:bg-brand-600 hover:text-white transition' href='https://facebook.com/bibek.contact1' target='_blank' rel='noreferrer'>Facebook</a>
-            <a className='subtle-pill hover:bg-brand-600 hover:text-white transition' href='https://www.instagram.com/bibek.contact1' target='_blank' rel='noreferrer'>Instagram</a>
-          </div>
+    <section id='contact' className='border-t border-line py-20 sm:py-28'>
+      <div className='container-site grid gap-12 lg:grid-cols-12 lg:gap-16'>
+        <div className='lg:col-span-5'>
+          <SectionHeading
+            eyebrow='Contact'
+            title='Let&rsquo;s build something together.'
+            subtitle='Share a challenge, a campaign idea, or a partnership opportunity. I reply within 24 hours.'
+          />
+
+          <Reveal>
+            <ul className='mt-10 divide-y divide-line border-y border-line'>
+              {channels.map(({ icon: Icon, label, value, href, external }) => {
+                const content = (
+                  <>
+                    <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-muted'>
+                      <Icon className='h-[18px] w-[18px]' />
+                    </span>
+                    <span className='min-w-0'>
+                      <span className='block text-xs text-muted'>{label}</span>
+                      <span className='block break-words text-sm font-medium text-ink'>{value}</span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={label}>
+                    {href ? (
+                      <a
+                        href={href}
+                        className='flex items-center gap-4 py-4 transition-colors hover:text-accent [&:hover_span]:text-inherit'
+                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <div className='flex items-center gap-4 py-4'>{content}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className='mt-6 flex flex-wrap gap-3'>
+              {profile.social.map((link) => (
+                <a key={link.label} href={link.href} target='_blank' rel='me noopener' className='btn-secondary !px-4 !py-2'>
+                  {link.label} <ArrowUpRight />
+                </a>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
-        <form onSubmit={submit} className='glass-card'>
-          <div className='grid gap-5 md:grid-cols-2'>
-            <input required name='name' placeholder='Name' value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className='w-full rounded-xl border border-slate-300/80 bg-white/70 px-4 py-3 text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 dark:border-slate-700/80 dark:bg-slate-950/60' />
-            <input required type='email' name='email' placeholder='Email' value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className='w-full rounded-xl border border-slate-300/80 bg-white/70 px-4 py-3 text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 dark:border-slate-700/80 dark:bg-slate-950/60' />
-          </div>
-          <textarea required name='message' rows={6} placeholder='Message' value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className='mt-5 w-full rounded-xl border border-slate-300/80 bg-white/70 px-4 py-3 text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 dark:border-slate-700/80 dark:bg-slate-950/60' />
-          <button type='submit' disabled={sending} className='mt-6 w-full rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60'>
-            {sending ? 'Sending...' : 'Send Message'}
-          </button>
-          {status && <p className='mt-4 text-sm text-slate-700 dark:text-slate-300'>{status}</p>}
-        </form>
+        <Reveal delay={0.08} className='lg:col-span-7'>
+          <form onSubmit={submit} className='rounded-3xl border border-line bg-surface p-6 sm:p-10'>
+            <h3 className='font-heading text-3xl text-ink'>Send a message</h3>
+            <div className='mt-8 grid gap-5 md:grid-cols-2'>
+              <label className='block'>
+                <span className='text-sm font-medium text-ink'>Name</span>
+                <input
+                  required
+                  name='name'
+                  autoComplete='name'
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className='field mt-2'
+                />
+              </label>
+              <label className='block'>
+                <span className='text-sm font-medium text-ink'>Email</span>
+                <input
+                  required
+                  type='email'
+                  name='email'
+                  autoComplete='email'
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className='field mt-2'
+                />
+              </label>
+            </div>
+            <label className='mt-5 block'>
+              <span className='text-sm font-medium text-ink'>Message</span>
+              <textarea
+                required
+                name='message'
+                rows={6}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className='field mt-2 resize-y'
+              />
+            </label>
+            <div className='mt-6 flex flex-wrap items-center gap-4'>
+              <button type='submit' disabled={sending} className='btn-primary'>
+                {sending ? 'Sending...' : 'Send message'} {!sending && <ArrowRight />}
+              </button>
+              <p className='text-sm text-muted' aria-live='polite'>
+                {status}
+              </p>
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );
 }
-
-

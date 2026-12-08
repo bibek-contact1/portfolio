@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   darkMode: 'class',
   content: [
@@ -9,21 +11,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        bg: token('bg'),
+        surface: token('surface'),
+        'surface-2': token('surface-2'),
+        ink: token('ink'),
+        muted: token('muted'),
+        line: token('line'),
+        accent: token('accent'),
+        'accent-soft': token('accent-soft'),
+        'on-accent': token('on-accent'),
         brand: {
-          50: '#f0fdf7',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d'
+          50: '#fdf4ef',
+          100: '#fbe5d9',
+          200: '#f6c8b0',
+          300: '#efa27f',
+          400: '#e67a4f',
+          500: '#d45f30',
+          600: '#b8461b',
+          700: '#963718',
+          800: '#772d17',
+          900: '#5f2615'
         }
       },
-      boxShadow: {
-        glow: '0 10px 30px rgba(34, 197, 94, 0.25)'
+      fontFamily: {
+        heading: ['var(--font-heading)', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif']
       }
     }
   },

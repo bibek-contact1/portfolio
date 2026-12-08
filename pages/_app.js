@@ -1,25 +1,23 @@
 import '@/styles/globals.css';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { Manrope, Sora } from 'next/font/google';
+import { Inter, Instrument_Serif } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from '@/utils/theme-context';
-import PageLoader from '@/components/PageLoader';
 import RouteProgress from '@/components/RouteProgress';
 
-const bodyFont = Manrope({ subsets: ['latin'], variable: '--font-body' });
-const headingFont = Sora({ subsets: ['latin'], variable: '--font-heading' });
-const HOME_SECTION_IDS = new Set(['home', 'about', 'skills', 'experience', 'projects-achievements', 'vision', 'contact']);
+const bodyFont = Inter({ subsets: ['latin'], variable: '--font-body' });
+const headingFont = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-heading'
+});
+const HOME_SECTION_IDS = new Set(['home', 'about', 'experience', 'projects-achievements', 'skills', 'vision', 'contact']);
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
   const [routeLoading, setRouteLoading] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 900);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     const parts = router.asPath.split('#');
@@ -57,8 +55,7 @@ export default function App({ Component, pageProps }) {
 
   return (
     <ThemeProvider>
-      <div className={[bodyFont.variable, headingFont.variable, 'font-body', 'site-shell', 'body-sheen'].join(' ')}>
-        <PageLoader show={loading} />
+      <div className={[bodyFont.variable, headingFont.variable, 'font-body', 'site-shell'].join(' ')}>
         <RouteProgress show={routeLoading} />
         <Component {...pageProps} />
         <Analytics />
@@ -66,6 +63,3 @@ export default function App({ Component, pageProps }) {
     </ThemeProvider>
   );
 }
-
-
-

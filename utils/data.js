@@ -1,13 +1,27 @@
 export const navLinks = [
-  { label: 'Home', href: '/#home' },
   { label: 'About', href: '/#about' },
-  { label: 'Skills', href: '/#skills' },
   { label: 'Experience', href: '/#experience' },
-  { label: 'Projects & Achievements', href: '/#projects-achievements' },
-  { label: 'Vision', href: '/#vision' },
+  { label: 'Himurja', href: '/#projects-achievements' },
+  { label: 'Skills', href: '/#skills' },
   { label: 'Contact', href: '/#contact' },
   { label: 'Blog', href: '/blog' }
 ];
+
+export const profile = {
+  name: 'Bibek Sunar',
+  location: 'London, United Kingdom',
+  hometown: 'Bharatpur-6, Nepal',
+  email: 'bibek.contact1@gmail.com',
+  phones: [
+    { label: 'UK', display: '+44 7344 847781', tel: '+447344847781' },
+    { label: 'Nepal', display: '+977 9845900042', tel: '+9779845900042' }
+  ],
+  whatsapp: 'https://wa.me/447344847781',
+  social: [
+    { label: 'Instagram', href: 'https://www.instagram.com/bibek.contact1', handle: 'bibek.contact1' },
+    { label: 'Facebook', href: 'https://facebook.com/bibek.contact1', handle: 'bibek.contact1' }
+  ]
+};
 
 export const skills = [
   {
@@ -36,34 +50,52 @@ export const skills = [
   }
 ];
 
-export const experiences = [
+export const ventures = [
   {
-    title: 'N.G.C. Gaming And Technology - Co-Founder',
-    type: 'Co-Founder | Aug 2022 - Present',
-    image: '/projects/gaming.svg',
-    summary: 'Co-founded N.G.C. Gaming And Technology on 25 August 2022 and continue to help lead the company today.'
+    name: 'N.G.C. Gaming And Technology',
+    role: 'Co-Founder',
+    period: 'Aug 2022 – Present',
+    status: 'Active',
+    monogram: 'NGC',
+    summary: 'Co-founded on 25 August 2022. I continue to help lead the company today.'
   },
   {
-    title: 'Himurja Skincare - Founder',
-    type: 'Founder | 2026 - Present',
-    image: '/demo-day/himurja-winner-cheque.jpeg',
-    summary: 'Founded Himurja Skincare, a beauty and cosmetic brand built around transparent, traceable skincare with botanical ingredients.',
+    name: 'Himurja Skincare',
+    role: 'Founder',
+    period: '2026 – Present',
+    status: 'Active',
+    monogram: 'H',
+    href: '/himurja-skincare',
+    summary: 'A beauty and cosmetic brand built around transparent, traceable skincare with botanical ingredients. Winner of Demo Day 7.0 at Boston International College.'
+  },
+  {
+    name: 'Giftsathi',
+    role: 'Founder',
+    period: '2023 – 2024',
+    status: 'Closed',
+    monogram: 'G',
+    summary: 'Founded and ran Giftsathi from 2023 until the business closed in 2024.'
+  }
+];
+
+export const experiences = [
+  {
+    role: 'Field Interviewer',
+    org: 'ISER-N',
+    period: 'Jun – Oct 2025',
+    type: 'Field research',
+    summary: 'Interviewed respondents for social and environmental research projects across Nepal.',
     bullets: [
-      'Leading the brand with Mahendra Parajuli as COO and Sachin Silwal as R&D Head.',
-      'Developing the first product, Himurja Overnight Recovery Elixir.',
-      'Won Demo Day 7.0 at Boston International College.'
+      'Built rapport and secured consent for structured interviews.',
+      'Conducted professional, systematic interviews and observations.',
+      'Recorded behavioural insights and delivered feedback to supervisors and project managers.'
     ]
   },
   {
-    title: 'Giftsathi - Founder',
-    type: 'Founder | 2023 - 2024 | Closed',
-    image: '/projects/gift.svg',
-    summary: 'Founded and ran Giftsathi from 2023 until the business closed in 2024.'
-  },
-  {
-    title: 'Prime Commercial Bank Limited - Intern, Customer Support & Operations',
-    type: 'Internship | Banking | May-Jul 2024',
-    image: '/projects/bank.svg',
+    role: 'Intern, Customer Support & Operations',
+    org: 'Prime Commercial Bank Limited',
+    period: 'May – Jul 2024',
+    type: 'Internship · Banking',
     summary: 'Bharatpur Branch internship focused on customer support and frontline operations.',
     bullets: [
       'Resolved mobile banking and ATM card issues for customers.',
@@ -73,27 +105,85 @@ export const experiences = [
     ]
   },
   {
-    title: 'Prasiddhi Trading - Marketing Assistant',
-    type: 'Marketing Role | 2022',
-    image: '/projects/trade.svg',
+    role: 'Marketing Assistant',
+    org: 'Prasiddhi Trading',
+    period: '2022',
+    type: 'Marketing',
     summary: 'Supported revenue growth through client management and on-ground market sensing.',
     bullets: [
       'Maintained strong relationships with existing clients and generated new leads.',
       'Managed billing, order collection, and timely payment follow-ups.',
       'Conducted market visits to monitor competitor activity and demand signals.'
     ]
+  }
+];
+
+export const education = [
+  {
+    degree: 'MSc International Business Management',
+    school: 'University of East London',
+    place: 'London, UK',
+    period: 'Currently studying',
+    current: true
   },
   {
-    title: 'ISER-N - Field Interviewer',
-    type: 'Field Research | Jun-Oct 2025',
-    image: '/projects/research.svg',
-    summary: 'Interviewed respondents for social and environmental research projects across Nepal.',
-    bullets: [
-      'Built rapport and secured consent for structured interviews.',
-      'Conducted professional, systematic interviews and observations.',
-      'Recorded behavioural insights and delivered feedback to supervisors and project managers.'
-    ]
+    degree: 'Bachelor of Business Administration (Marketing)',
+    school: 'Balkumari Campus',
+    place: 'Narayangarh, Nepal',
+    period: '2024'
+  },
+  {
+    degree: '+2 Higher Secondary Education',
+    school: 'Gurukul Secondary School',
+    place: 'Nepal',
+    period: '2020'
+  },
+  {
+    degree: 'SLC (Grade 10)',
+    school: 'Nawayug English School',
+    place: 'Nepal',
+    period: '2018'
   }
+];
+
+export const milestones = [
+  {
+    year: '2022',
+    items: ['Co-founded N.G.C. Gaming And Technology on 25 August', 'Marketing Assistant at Prasiddhi Trading']
+  },
+  {
+    year: '2023',
+    items: ['Founded Giftsathi']
+  },
+  {
+    year: '2024',
+    items: [
+      'Completed a BBA (Marketing) at Balkumari Campus',
+      'Customer support and operations internship at Prime Commercial Bank',
+      'Closed Giftsathi'
+    ]
+  },
+  {
+    year: '2025',
+    items: ['Field Interviewer for ISER-N social and environmental research']
+  },
+  {
+    year: '2026',
+    items: ['Founded Himurja Skincare', 'Won Demo Day 7.0 at Boston International College']
+  },
+  {
+    year: 'Now',
+    items: ['Studying for an MSc in International Business Management at the University of East London', 'Based in London, UK']
+  }
+];
+
+export const interests = [
+  'Marketing strategy',
+  'Sales communication',
+  'Brand building',
+  'Business development',
+  'International business',
+  'Entrepreneurship'
 ];
 
 export const projects = [
@@ -126,4 +216,3 @@ export const achievements = [
     ]
   }
 ];
-

@@ -1,8 +1,9 @@
-import Image from 'next/image';
 import SeoHead from '@/components/SeoHead';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import OfficialProfilesSection from '@/components/OfficialProfilesSection';
+import Portrait from '@/components/Portrait';
+import { AtAGlance, EducationList, MilestoneList } from '@/components/AboutSection';
 import { PERSON_IMAGE_ALT, PERSON_IMAGE_PATH, SITE_URL } from '@/utils/seo';
 
 const pagePath = '/about-bibek-sunar';
@@ -49,7 +50,7 @@ export default function AboutBibekSunarPage() {
     <>
       <SeoHead
         title='About Bibek Sunar | Marketing and Sales Professional from Nepal'
-        description='Brief profile of Bibek Sunar, official portrait, education, and professional focus in marketing, sales, and entrepreneurship from Bharatpur-6, Nepal.'
+        description='Profile of Bibek Sunar: marketing professional from Bharatpur-6, Nepal, now based in London. MSc International Business Management student at the University of East London, co-founder of N.G.C. Gaming And Technology and founder of Himurja Skincare.'
         path={pagePath}
         keywords={['About Bibek Sunar', 'Bibek Sunar Nepal', 'Bibek Sunar digital marketing', 'Bibek image']}
         schema={[aboutSchema, aboutImageSchema]}
@@ -57,69 +58,56 @@ export default function AboutBibekSunarPage() {
         imageAlt={PERSON_IMAGE_ALT}
       />
       <Navbar />
-      <main className='mx-auto max-w-4xl px-6 py-16 space-y-6'>
-        <div>
-          <p className='section-kicker'>Profile</p>
-          <h1 className='font-heading text-4xl font-bold text-slate-900 dark:text-white'>About Bibek Sunar</h1>
-          <p className='mt-4 text-lg leading-relaxed text-slate-700 dark:text-slate-200'>
-            Bibek Sunar is a marketing professional from Bharatpur-6, Nepal. He is currently studying for an MSc in International Business Management at the University of East London, UK. He holds a Bachelor of Business Administration (Marketing) from Balkumari Campus (2024) and is passionate about marketing strategy, sales communication, and building ventures that create value. He is the co-founder of N.G.C. Gaming And Technology (founded August 2022) and the founder of Himurja Skincare (2026), and he previously founded Giftsathi (2023 to 2024).
-          </p>
-          <p className='mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300'>
-            Online, he may also be searched as Bibek or bibeksunar.
-          </p>
-        </div>
+      <main className='container-site py-14 sm:py-20'>
+        <div className='grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16'>
+          <div className='lg:col-span-7'>
+            <p className='section-kicker'>Profile</p>
+            <h1 className='mt-4 font-heading text-5xl leading-[1.05] text-ink sm:text-6xl'>About Bibek Sunar</h1>
+            <p className='mt-6 text-lg leading-relaxed text-ink/80'>
+              Bibek Sunar is a marketing professional from Bharatpur-6, Nepal, now based in London. He is currently studying for an MSc in International Business Management at the University of East London, UK. He holds a Bachelor of Business Administration (Marketing) from Balkumari Campus (2024) and is passionate about marketing strategy, sales communication, and building ventures that create value.
+            </p>
+            <p className='mt-4 text-lg leading-relaxed text-ink/80'>
+              He is the co-founder of N.G.C. Gaming And Technology (founded August 2022) and the founder of Himurja Skincare (2026), and he previously founded Giftsathi (2023 to 2024).
+            </p>
+            <p className='mt-4 text-base leading-relaxed text-muted'>Online, he may also be searched as Bibek or bibeksunar.</p>
+          </div>
 
-        <section className='glass-card'>
-          <div className='grid items-center gap-6 md:grid-cols-[240px_1fr]'>
-            <div className='overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-950'>
-              <Image
-                src={PERSON_IMAGE_PATH}
-                alt={PERSON_IMAGE_ALT}
-                width={1200}
-                height={1800}
-                priority
-                className='h-auto w-full object-cover'
-              />
-            </div>
-            <div>
-              <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>Official portrait of Bibek Sunar</h2>
-              <p className='mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300'>
+          <figure className='mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none'>
+            <Portrait priority />
+            <figcaption className='mt-4'>
+              <p className='text-sm font-semibold text-ink'>Official portrait of Bibek Sunar</p>
+              <p className='mt-1 text-sm leading-relaxed text-muted'>
                 This is the official portrait used on Bibek Sunar&apos;s website and profile pages. Search engines and AI systems can use this page and image to associate the photo with Bibek Sunar.
               </p>
-            </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className='mt-16 grid gap-6 lg:grid-cols-12'>
+          <div className='lg:col-span-5'>
+            <AtAGlance showProfileLink={false} />
           </div>
-        </section>
-
-        <div className='grid gap-6 md:grid-cols-2'>
-          <section className='glass-card'>
-            <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>Snapshot</h2>
-            <ul className='mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300'>
-              <li><strong>Location:</strong> London, United Kingdom (originally from Bharatpur-6, Nepal)</li>
-              <li><strong>Email:</strong> bibek.contact1@gmail.com</li>
-              <li><strong>Phone (UK):</strong> +44 7344 847781</li>
-              <li><strong>Phone (Nepal):</strong> +977 9845900042</li>
-              <li><strong>Ventures:</strong> Co-Founder, N.G.C. Gaming And Technology (Aug 2022 - present); Founder, Himurja Skincare (2026 - present); Founder, Giftsathi (2023 - 2024, closed)</li>
-              <li><strong>Focus:</strong> Marketing strategy, sales enablement, digital marketing, entrepreneurship</li>
-            </ul>
-          </section>
-
-          <section className='glass-card'>
-            <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>Education</h2>
-            <ul className='mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300'>
-              <li><strong>MSc International Business Management</strong> - University of East London, UK (currently studying)</li>
-              <li><strong>BBA (Marketing)</strong> - Balkumari Campus, Narayangarh (2024)</li>
-              <li><strong>+2 Higher Secondary</strong> - Gurukul Secondary School (2020)</li>
-              <li><strong>SLC (10)</strong> - Nawayug English School (2018)</li>
-            </ul>
+          <section className='section-frame lg:col-span-7'>
+            <h2 className='font-heading text-3xl text-ink'>Education</h2>
+            <EducationList />
           </section>
         </div>
 
-        <section className='glass-card'>
-          <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>What I am working toward</h2>
-          <p className='mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300'>
-            Combining data-backed marketing with entrepreneurial execution to launch and scale customer-first businesses.
-          </p>
-        </section>
+        <div className='mt-6 grid gap-6 lg:grid-cols-12'>
+          <section className='section-frame lg:col-span-7'>
+            <h2 className='font-heading text-3xl text-ink'>Milestones</h2>
+            <MilestoneList />
+          </section>
+          <section className='section-frame lg:col-span-5'>
+            <h2 className='font-heading text-3xl text-ink'>What I am working toward</h2>
+            <p className='mt-4 leading-relaxed text-ink/80'>
+              Combining data-backed marketing with entrepreneurial execution to launch and scale customer-first businesses.
+            </p>
+            <p className='mt-4 leading-relaxed text-ink/80'>
+              My goal is to lead and launch innovative ventures that generate meaningful impact, sustainable growth, and opportunities for others.
+            </p>
+          </section>
+        </div>
 
         <OfficialProfilesSection />
       </main>

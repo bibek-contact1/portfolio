@@ -1,94 +1,96 @@
-﻿import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
-import { experiences } from '@/utils/data';
+﻿import Link from 'next/link';
+import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
+import { ArrowRight } from '@/components/Icons';
+import { experiences, ventures } from '@/utils/data';
 
-export default function ExperienceSection() {
-  const [openId, setOpenId] = useState(null);
-
-  const toggle = (title) => {
-    setOpenId((prev) => (prev === title ? null : title));
-  };
+export function VentureCard({ venture }) {
+  const active = venture.status === 'Active';
 
   return (
-    <section id='experience' className='mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20'>
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className='section-kicker'
-      >
-        Experience
-      </motion.p>
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className='section-title'
-      >
-        Experience
-      </motion.h2>
-      <p className='section-subtitle'>Ventures I have founded, plus the professional roles, internships, and field work that shaped my marketing, sales, and operations foundation.</p>
+    <article className='flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-ink/25'>
+      <div className='flex items-start justify-between gap-3'>
+        <span className='flex h-12 min-w-12 items-center justify-center rounded-xl bg-ink px-3 font-heading text-xl text-bg'>
+          {venture.monogram}
+        </span>
+        <span
+          className={[
+            'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
+            active ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-ink/5 text-muted'
+          ].join(' ')}
+        >
+          <span className={['h-1.5 w-1.5 rounded-full', active ? 'bg-emerald-500' : 'bg-muted'].join(' ')} />
+          {venture.status}
+        </span>
+      </div>
+      <h3 className='mt-6 text-xl font-semibold text-ink'>{venture.name}</h3>
+      <p className='mt-1 text-sm text-muted'>
+        {venture.role} · {venture.period}
+      </p>
+      <p className='mt-4 text-sm leading-relaxed text-ink/75'>{venture.summary}</p>
+      {venture.href && (
+        <Link href={venture.href} className='link-arrow mt-auto pt-6'>
+          Explore {venture.name} <ArrowRight />
+        </Link>
+      )}
+    </article>
+  );
+}
 
-      <div className='section-frame soft-grid mt-8'>
-        <div className='grid gap-6 md:grid-cols-3'>
-          {experiences.map((project, index) => (
-            <motion.article
-              key={project.title}
-              transition={{ delay: index * 0.04 }}
-              whileHover={{ y: -8 }}
-              className='group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5 transition duration-300 hover:-translate-y-1 hover:border-[#0f766e]/50 hover:shadow-2xl hover:shadow-[#0f766e]/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-700'
-            >
-              <div className='relative overflow-hidden'>
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={640}
-                  height={420}
-                  className='h-44 w-full object-cover transition duration-500 group-hover:scale-110'
-                />
-                <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/0 to-transparent opacity-90' />
-              </div>
-              <div className='p-5'>
-                <p className='text-xs font-bold uppercase tracking-wide text-[#0f766e] dark:text-brand-400'>{project.type}</p>
-                <h3 className='mt-2 text-lg font-semibold text-slate-900 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-400'>
-                  {project.title}
-                </h3>
-                <p className='mt-3 text-sm text-slate-600 dark:text-slate-300'>{project.summary}</p>
-                <AnimatePresence>
-                  {openId === project.title && project.bullets && (
-                    <motion.ul
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className='mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300'
-                    >
-                      {project.bullets.map((bullet, idx) => (
-                        <li key={idx} className='flex gap-2'>
-                          <span className='mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500/80' />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </motion.ul>
-                  )}
-                </AnimatePresence>
-                {project.bullets && (
-                  <button
-                    type='button'
-                    onClick={() => toggle(project.title)}
-                    className='mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#114e61] transition group-hover:gap-3 dark:text-brand-400'
-                  >
-                    {openId === project.title ? 'Hide details' : 'View details'}
-                    <svg viewBox='0 0 24 24' className='h-4 w-4' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round'>
-                      <path d='M5 12h14M13 5l7 7-7 7' />
-                    </svg>
-                  </button>
-                )}
-              </div>
-            </motion.article>
+export function RoleList() {
+  return (
+    <ol className='border-t border-line'>
+      {experiences.map((item) => (
+        <li key={item.role + item.org} className='grid gap-3 border-b border-line py-8 md:grid-cols-12 md:gap-8'>
+          <div className='md:col-span-3'>
+            <p className='text-sm font-semibold text-ink'>{item.period}</p>
+            <p className='mt-1 text-sm text-muted'>{item.type}</p>
+          </div>
+          <div className='md:col-span-9'>
+            <h3 className='text-xl font-semibold text-ink'>
+              {item.role} <span className='font-normal text-muted'>· {item.org}</span>
+            </h3>
+            <p className='mt-2 leading-relaxed text-ink/75'>{item.summary}</p>
+            {item.bullets && (
+              <ul className='mt-4 grid gap-x-8 gap-y-2 text-sm leading-relaxed text-ink/75 sm:grid-cols-2'>
+                {item.bullets.map((bullet) => (
+                  <li key={bullet} className='flex gap-3'>
+                    <span className='mt-2.5 h-px w-3 shrink-0 bg-accent' />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default function ExperienceSection() {
+  return (
+    <section id='experience' className='border-t border-line py-20 sm:py-28'>
+      <div className='container-site'>
+        <SectionHeading
+          eyebrow='Experience'
+          title='Ventures and roles'
+          subtitle='The businesses I have founded, and the professional roles that shaped my marketing, sales, and operations foundation.'
+        />
+
+        <h3 className='mt-14 text-xs font-semibold uppercase tracking-[0.2em] text-muted'>Ventures</h3>
+        <div className='mt-5 grid gap-5 md:grid-cols-3'>
+          {ventures.map((venture, index) => (
+            <Reveal key={venture.name} delay={index * 0.06} className='h-full'>
+              <VentureCard venture={venture} />
+            </Reveal>
           ))}
         </div>
+
+        <h3 className='mt-16 text-xs font-semibold uppercase tracking-[0.2em] text-muted'>Professional experience</h3>
+        <Reveal className='mt-5'>
+          <RoleList />
+        </Reveal>
       </div>
     </section>
   );

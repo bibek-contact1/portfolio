@@ -30,15 +30,22 @@ export default function OfficialSocialProfilesPage() {
         schema={profileSchema}
       />
       <Navbar />
-      <main className='mx-auto max-w-4xl px-6 py-16'>
-        <h1 className='font-heading text-4xl font-bold text-slate-900 dark:text-white'>Bibek Sunar Official Social Profiles</h1>
-        <p className='mt-5 text-slate-700 dark:text-slate-200'>Use only these official profiles for Bibek Sunar.</p>
-        <ul className='mt-6 list-disc space-y-3 pl-6 text-slate-700 dark:text-slate-200'>
-          <li>
-            Official Facebook: <a className='text-brand-600 underline' href='https://facebook.com/bibek.contact1' rel='me'>https://facebook.com/bibek.contact1</a>
+      <main className='container-site py-14 sm:py-20'>
+        <p className='section-kicker'>Profiles</p>
+        <h1 className='mt-4 max-w-3xl font-heading text-5xl leading-[1.05] text-ink sm:text-6xl'>Bibek Sunar Official Social Profiles</h1>
+        <p className='mt-5 text-lg text-ink/75'>Use only these official profiles for Bibek Sunar.</p>
+        <ul className='mt-8 max-w-2xl divide-y divide-line border-y border-line'>
+          <li className='flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between'>
+            <span className='text-sm text-muted'>Official Facebook</span>
+            <a className='font-medium text-accent underline-offset-4 hover:underline' href='https://facebook.com/bibek.contact1' rel='me'>
+              https://facebook.com/bibek.contact1
+            </a>
           </li>
-          <li>
-            Official Instagram: <a className='text-brand-600 underline' href='https://www.instagram.com/bibek.contact1' rel='me'>https://www.instagram.com/bibek.contact1</a>
+          <li className='flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between'>
+            <span className='text-sm text-muted'>Official Instagram</span>
+            <a className='font-medium text-accent underline-offset-4 hover:underline' href='https://www.instagram.com/bibek.contact1' rel='me'>
+              https://www.instagram.com/bibek.contact1
+            </a>
           </li>
         </ul>
       </main>

@@ -4,177 +4,119 @@
 
 :root {
   color-scheme: light;
+  --bg: 246 245 241;
+  --surface: 255 255 255;
+  --surface-2: 238 236 230;
+  --ink: 21 23 28;
+  --muted: 92 98 112;
+  --line: 224 220 211;
+  --accent: 184 70 27;
+  --accent-soft: 251 233 223;
+  --on-accent: 255 255 255;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: 14 15 18;
+  --surface: 22 24 29;
+  --surface-2: 31 34 41;
+  --ink: 238 236 231;
+  --muted: 160 166 178;
+  --line: 45 49 58;
+  --accent: 240 135 90;
+  --accent-soft: 54 31 22;
+  --on-accent: 14 15 18;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  @apply overflow-x-hidden bg-[#f7faf7] text-slate-950 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
+  @apply overflow-x-hidden bg-bg text-ink antialiased;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.2);
 }
 
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 88px;
 }
 
-.body-sheen {
-  position: relative;
-  isolation: isolate;
-}
-
-.body-sheen::before {
-  content: '';
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(15, 118, 110, 0.1), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(201, 164, 79, 0.12), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(247, 250, 247, 0.7));
-  filter: blur(10px);
-  pointer-events: none;
-}
-
-.font-body {
-  font-family: var(--font-body), sans-serif;
-}
-
+/* Instrument Serif ships one weight; never fake a bold. */
 .font-heading {
-  font-family: var(--font-heading), sans-serif;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
 }
 
-.hero-gradient {
-  background:
-    radial-gradient(circle at 76% 18%, rgba(15, 118, 110, 0.08), transparent 24%),
-    radial-gradient(circle at 18% 85%, rgba(201, 164, 79, 0.1), transparent 28%);
-}
-
-@keyframes heroPulse {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
 .site-shell {
   min-height: 100vh;
   overflow-x: hidden;
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(247, 250, 247, 0.96)),
-    radial-gradient(circle at 18% 0%, rgba(15, 118, 110, 0.08), transparent 34%),
-    radial-gradient(circle at 90% 18%, rgba(201, 164, 79, 0.1), transparent 34%);
-  background-attachment: fixed;
 }
 
-.dark .site-shell {
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.18), transparent 40%),
-    radial-gradient(circle at 85% 15%, rgba(14, 116, 144, 0.18), transparent 42%),
-    radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.12), transparent 44%);
+/* Component classes live in the components layer so utilities (hidden, md:inline-flex, mt-*) can override them. */
+@layer components {
+.container-site {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
 
-.text-gradient {
-  background: linear-gradient(120deg, #0f766e, #14b8a6, #c9a44f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.section-kicker,
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent;
 }
 
-.section-kicker {
-  @apply text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[#0f766e] dark:text-brand-300;
+.section-kicker::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
 }
 
 .section-title {
-  @apply mx-auto mt-2 max-w-3xl text-center font-heading text-3xl font-bold leading-tight text-slate-950 dark:text-white;
+  @apply mt-3 max-w-3xl font-heading text-4xl leading-[1.08] text-ink sm:text-5xl;
 }
 
 .section-subtitle {
-  @apply mx-auto mt-3 max-w-3xl text-center text-base leading-relaxed text-slate-700 dark:text-slate-300;
+  @apply mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg;
 }
 
 .section-frame {
-  @apply relative overflow-hidden rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-xl shadow-slate-900/5 backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/80 sm:p-8 lg:p-10;
-}
-
-.section-frame::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(120deg, rgba(15, 118, 110, 0.06), rgba(201, 164, 79, 0.06));
-  opacity: 0;
-  transition: opacity 250ms ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.section-frame:hover::before {
-  opacity: 1;
-}
-
-.section-frame > * {
-  position: relative;
-  z-index: 1;
-}
-
-.soft-grid {
-  position: relative;
-  isolation: isolate;
-}
-
-.soft-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgba(15, 118, 110, 0.06) 1px, transparent 0);
-  background-size: 24px 24px;
-  opacity: 0.4;
-}
-
-.soft-grid > * {
-  position: relative;
-  z-index: 1;
+  @apply rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:p-10;
 }
 
 .glass-card {
-  @apply relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/10 backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/70 sm:p-6;
+  @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
 }
 
-.glass-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-.glass-card::before {
-  content: '';
-  position: absolute;
-  inset: -60% auto auto -40%;
-  width: 160%;
-  height: 160%;
-  background: radial-gradient(circle, rgba(15, 118, 110, 0.08), transparent 42%);
-  transform: rotate(-12deg);
-  opacity: 0;
-  transition: opacity 250ms ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.glass-card:hover::before {
-  opacity: 1;
-}
-
-.badge {
-  @apply inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700 shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-100;
-}
-
-.eyebrow {
-  @apply text-[11px] font-bold uppercase tracking-[0.24em] text-[#0f766e] dark:text-brand-300;
-}
-
+.badge,
 .subtle-pill {
-  @apply inline-flex items-center gap-2 rounded-full border border-[#cce5dc] bg-[#effaf5] px-3 py-1 text-xs font-semibold text-[#0f766e] dark:bg-slate-800/70 dark:text-slate-200;
+  @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink/80;
+}
+
+.text-gradient {
+  color: rgb(var(--accent));
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+}
+
+.link-arrow {
+  @apply inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline;
+}
+
+.field {
+  @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+}
 }

@@ -150,9 +150,9 @@ export default function HomePage() {
       <main>
         <Hero />
         <AboutSection />
-        <SkillsSection />
         <ExperienceSection />
         <ProjectsAchievementsSection />
+        <SkillsSection />
         <VisionSection />
         <ContactSection />
       </main>

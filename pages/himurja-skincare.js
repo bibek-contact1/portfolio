@@ -56,10 +56,10 @@ export default function HimurjaSkincarePage() {
       />
       <Navbar />
       <main>
-        <section className='mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-12 sm:px-6 sm:pt-16 md:pt-28 lg:grid-cols-[1.02fr_0.98fr] lg:items-center'>
+        <section className='mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center'>
           <div>
             <p className='section-kicker'>Himurja Skincare</p>
-            <h1 className='font-heading text-4xl font-black leading-tight text-slate-950 dark:text-white sm:text-5xl'>
+            <h1 className='mt-3 font-heading text-5xl leading-[1.05] text-slate-950 dark:text-white sm:text-5xl'>
               Transparent beauty and cosmetic brand for traceable skincare.
             </h1>
             <p className='mt-5 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-200 sm:text-lg'>
@@ -68,7 +68,7 @@ export default function HimurjaSkincarePage() {
             <div className='mt-6 flex flex-col gap-3 sm:flex-row'>
               <Link
                 href='/#projects-achievements'
-                className='inline-flex items-center justify-center rounded-full bg-[#0f766e] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#0f766e]/20 transition hover:bg-[#115e59]'
+                className='btn-primary'
               >
                 View Portfolio Section
               </Link>
@@ -76,7 +76,7 @@ export default function HimurjaSkincarePage() {
                 href={DEMO_DAY_VIDEO_URL}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='inline-flex items-center justify-center rounded-full border border-[#0f766e] px-6 py-3 text-sm font-bold text-[#0f766e] transition hover:bg-[#0f766e] hover:text-white dark:border-brand-300 dark:text-brand-200'
+                className='btn-secondary'
               >
                 Watch Demo Day Video
               </a>
@@ -100,7 +100,7 @@ export default function HimurjaSkincarePage() {
           </figure>
         </section>
 
-        <section className='border-y border-slate-200 bg-white/80 px-4 py-12 dark:border-slate-800 dark:bg-slate-950/50 sm:px-6'>
+        <section className='border-y border-line bg-surface px-4 py-12 sm:px-6'>
           <div className='mx-auto max-w-6xl'>
             <p className='section-kicker'>Brand direction</p>
             <h2 className='section-title'>Himurja as beauty, skincare, and cosmetics</h2>
@@ -109,7 +109,7 @@ export default function HimurjaSkincarePage() {
             </p>
             <div className='mt-8 grid gap-4 md:grid-cols-2'>
               {proofPoints.map((item) => (
-                <article key={item.title} className='rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/70'>
+                <article key={item.title} className='rounded-2xl border border-slate-200 bg-bg p-5 dark:border-slate-800'>
                   <h3 className='text-lg font-bold text-slate-950 dark:text-white'>{item.title}</h3>
                   <p className='mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300'>{item.body}</p>
                 </article>
@@ -127,7 +127,7 @@ export default function HimurjaSkincarePage() {
             </p>
           </div>
 
-          <div className='rounded-3xl border border-[#cce5dc] bg-[#effaf5] p-6 dark:border-brand-900/70 dark:bg-brand-900/20'>
+          <div className='rounded-3xl border border-line bg-accent-soft p-6'>
             <p className='eyebrow mb-3'>Current venture</p>
             <h3 className='text-xl font-bold text-slate-950 dark:text-white'>{project.title}</h3>
             <p className='mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200'>{project.summary}</p>
@@ -142,18 +142,18 @@ export default function HimurjaSkincarePage() {
           </div>
         </section>
 
-        <section className='bg-slate-950 px-4 py-14 text-white sm:px-6'>
+        <section className='bg-[#15171c] px-4 py-14 text-white dark:bg-surface sm:px-6'>
           <div className='mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr]'>
             <div>
-              <p className='text-xs font-bold uppercase tracking-[0.24em] text-[#f5c766]'>Achievement</p>
-              <h2 className='mt-3 font-heading text-3xl font-black sm:text-4xl'>{achievement.title}</h2>
+              <p className='text-xs font-bold uppercase tracking-[0.24em] text-[#f0875a]'>Achievement</p>
+              <h2 className='mt-3 font-heading text-4xl sm:text-5xl'>{achievement.title}</h2>
               <p className='mt-4 text-sm leading-relaxed text-white/75 sm:text-base'>{achievement.summary}</p>
             </div>
             <div className='grid gap-4 sm:grid-cols-3'>
               {HIMURJA_TEAM.map((member) => (
                 <article key={member.name} className='rounded-2xl border border-white/10 bg-white/5 p-5'>
                   <p className='font-bold text-white'>{member.name}</p>
-                  <p className='mt-2 text-xs font-semibold uppercase tracking-wide text-[#f5c766]'>{member.role}</p>
+                  <p className='mt-2 text-xs font-semibold uppercase tracking-wide text-[#f0875a]'>{member.role}</p>
                 </article>
               ))}
             </div>
