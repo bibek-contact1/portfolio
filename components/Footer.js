@@ -12,9 +12,10 @@ export default function Footer() {
         </div>
 
         <div className='text-sm text-white/75'>
-          <p>Phone: +9779845900042</p>
+          <p>Phone (UK): <a href='tel:+447344847781' className='hover:underline'>+44 7344 847781</a></p>
+          <p className='mt-1'>Phone (Nepal): <a href='tel:+9779845900042' className='hover:underline'>+977 9845900042</a></p>
           <p className='mt-1'>Email: bibek.contact1@gmail.com</p>
-          <p className='mt-1'>Location: Bharatpur-6, Nepal</p>
+          <p className='mt-1'>Location: London, United Kingdom</p>
           <div className='mt-3 flex flex-wrap gap-3'>
             <Link href='/about-bibek-sunar' className='text-xs font-semibold text-[#f5c766] hover:underline dark:text-brand-400'>About</Link>
             <Link href='/projects' className='text-xs font-semibold text-[#f5c766] hover:underline dark:text-brand-400'>Experience</Link>

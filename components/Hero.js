@@ -59,7 +59,7 @@ export default function Hero() {
             className='mt-5 flex flex-wrap justify-center gap-3 text-sm text-slate-600 lg:justify-start'
           >
             <span className='rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700'>
-              Based in Bharatpur, Nepal
+              Based in London, UK
             </span>
             <span className='rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700'>
               Marketing • Sales • Digital Marketing

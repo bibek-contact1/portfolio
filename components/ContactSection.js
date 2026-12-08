@@ -34,8 +34,9 @@ export default function ContactSection() {
             Share a challenge, a campaign idea, or a partnership opportunity. I reply within 24 hours.
           </p>
           <div className='space-y-2 text-sm text-slate-700 dark:text-slate-200'>
-            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> Bharatpur-6, Nepal</p>
-            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> +9779845900042</p>
+            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> London, United Kingdom</p>
+            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> <a href='tel:+447344847781' className='hover:text-brand-600 hover:underline'>+44 7344 847781</a> <span className='text-slate-500 dark:text-slate-400'>(UK)</span></p>
+            <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> <a href='tel:+9779845900042' className='hover:text-brand-600 hover:underline'>+977 9845900042</a> <span className='text-slate-500 dark:text-slate-400'>(Nepal)</span></p>
             <p className='flex items-center gap-2'><span className='h-2 w-2 rounded-full bg-brand-500' /> bibek.contact1@gmail.com</p>
           </div>
           <div className='flex gap-3 pt-2'>

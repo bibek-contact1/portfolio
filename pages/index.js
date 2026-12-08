@@ -44,11 +44,11 @@ const personSchema = {
     name: 'Bachelor of Business Administration (Marketing)'
   },
   email: 'mailto:bibek.contact1@gmail.com',
-  telephone: '+9779845900042',
+  telephone: '+447344847781',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Bharatpur-6',
-    addressCountry: 'NP'
+    addressLocality: 'London',
+    addressCountry: 'GB'
   },
   sameAs: [
     'https://facebook.com/bibek.contact1',

@@ -20,8 +20,8 @@ const aboutSchema = {
     image: SITE_URL + PERSON_IMAGE_PATH,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Bharatpur-6',
-      addressCountry: 'NP'
+      addressLocality: 'London',
+      addressCountry: 'GB'
     }
   }
 };
@@ -90,9 +90,10 @@ export default function AboutBibekSunarPage() {
           <section className='glass-card'>
             <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>Snapshot</h2>
             <ul className='mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300'>
-              <li><strong>Location:</strong> Bharatpur-6, Nepal</li>
+              <li><strong>Location:</strong> London, United Kingdom (originally from Bharatpur-6, Nepal)</li>
               <li><strong>Email:</strong> bibek.contact1@gmail.com</li>
-              <li><strong>Phone:</strong> +9779845900042</li>
+              <li><strong>Phone (UK):</strong> +44 7344 847781</li>
+              <li><strong>Phone (Nepal):</strong> +977 9845900042</li>
               <li><strong>Focus:</strong> Marketing strategy, sales enablement, digital marketing, entrepreneurship</li>
             </ul>
           </section>
