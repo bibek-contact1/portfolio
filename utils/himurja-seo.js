@@ -52,6 +52,7 @@ export const himurjaOrganizationSchema = {
   description:
     'Himurja Skincare is a beauty and cosmetic brand focused on transparent skincare, traceable product information, botanical ingredients, low-batch production, and recovery-supporting formulas.',
   slogan: 'Transparent and traceable beauty care with botanical ingredients.',
+  foundingDate: '2026',
   founder: {
     '@type': 'Person',
     name: 'Bibek Sunar',

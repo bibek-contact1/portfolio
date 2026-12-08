@@ -28,7 +28,7 @@ export default function ExperienceSection() {
       >
         Experience
       </motion.h2>
-      <p className='section-subtitle'>Professional roles, internships, and field work that shaped my marketing, sales, and operations foundation.</p>
+      <p className='section-subtitle'>Ventures I have founded, plus the professional roles, internships, and field work that shaped my marketing, sales, and operations foundation.</p>
 
       <div className='section-frame soft-grid mt-8'>
         <div className='grid gap-6 md:grid-cols-3'>
@@ -73,16 +73,18 @@ export default function ExperienceSection() {
                     </motion.ul>
                   )}
                 </AnimatePresence>
-                <button
-                  type='button'
-                  onClick={() => toggle(project.title)}
-                  className='mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#114e61] transition group-hover:gap-3 dark:text-brand-400'
-                >
-                  {openId === project.title ? 'Hide details' : 'View details'}
-                  <svg viewBox='0 0 24 24' className='h-4 w-4' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round'>
-                    <path d='M5 12h14M13 5l7 7-7 7' />
-                  </svg>
-                </button>
+                {project.bullets && (
+                  <button
+                    type='button'
+                    onClick={() => toggle(project.title)}
+                    className='mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#114e61] transition group-hover:gap-3 dark:text-brand-400'
+                  >
+                    {openId === project.title ? 'Hide details' : 'View details'}
+                    <svg viewBox='0 0 24 24' className='h-4 w-4' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round'>
+                      <path d='M5 12h14M13 5l7 7-7 7' />
+                    </svg>
+                  </button>
+                )}
               </div>
             </motion.article>
           ))}

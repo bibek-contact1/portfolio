@@ -62,7 +62,7 @@ export default function AboutBibekSunarPage() {
           <p className='section-kicker'>Profile</p>
           <h1 className='font-heading text-4xl font-bold text-slate-900 dark:text-white'>About Bibek Sunar</h1>
           <p className='mt-4 text-lg leading-relaxed text-slate-700 dark:text-slate-200'>
-            Bibek Sunar is a marketing professional from Bharatpur-6, Nepal. He is currently studying for a master&apos;s in International Business Management at the University of East London, UK. He holds a Bachelor of Business Administration (Marketing) from Balkumari Campus (2024) and is passionate about marketing strategy, sales communication, and building ventures that create value.
+            Bibek Sunar is a marketing professional from Bharatpur-6, Nepal. He is currently studying for an MSc in International Business Management at the University of East London, UK. He holds a Bachelor of Business Administration (Marketing) from Balkumari Campus (2024) and is passionate about marketing strategy, sales communication, and building ventures that create value. He is the co-founder of N.G.C. Gaming And Technology (founded August 2022) and the founder of Himurja Skincare (2026), and he previously founded Giftsathi (2023 to 2024).
           </p>
           <p className='mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300'>
             Online, he may also be searched as Bibek or bibeksunar.
@@ -98,6 +98,7 @@ export default function AboutBibekSunarPage() {
               <li><strong>Email:</strong> bibek.contact1@gmail.com</li>
               <li><strong>Phone (UK):</strong> +44 7344 847781</li>
               <li><strong>Phone (Nepal):</strong> +977 9845900042</li>
+              <li><strong>Ventures:</strong> Co-Founder, N.G.C. Gaming And Technology (Aug 2022 - present); Founder, Himurja Skincare (2026 - present); Founder, Giftsathi (2023 - 2024, closed)</li>
               <li><strong>Focus:</strong> Marketing strategy, sales enablement, digital marketing, entrepreneurship</li>
             </ul>
           </section>
@@ -105,7 +106,7 @@ export default function AboutBibekSunarPage() {
           <section className='glass-card'>
             <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>Education</h2>
             <ul className='mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300'>
-              <li><strong>Master&apos;s in International Business Management</strong> - University of East London, UK (currently studying)</li>
+              <li><strong>MSc International Business Management</strong> - University of East London, UK (currently studying)</li>
               <li><strong>BBA (Marketing)</strong> - Balkumari Campus, Narayangarh (2024)</li>
               <li><strong>+2 Higher Secondary</strong> - Gurukul Secondary School (2020)</li>
               <li><strong>SLC (10)</strong> - Nawayug English School (2018)</li>

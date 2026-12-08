@@ -27,7 +27,7 @@ export default function ProjectsPage() {
           <p className='section-kicker'>Experience</p>
           <h1 className='font-heading text-4xl font-bold text-slate-900 dark:text-white'>Experience</h1>
           <p className='mt-3 text-lg leading-relaxed text-slate-700 dark:text-slate-200'>
-            A concise view of my internships, professional roles, and field work. Click any card to see responsibilities.
+            A concise view of the ventures I have founded, plus my internships, professional roles, and field work. Click a card to see more details.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export default function ProjectsPage() {
                   <h2 className='mt-1 text-lg font-semibold text-slate-900 dark:text-white'>{item.title}</h2>
                   <p className='mt-2 text-sm text-slate-600 dark:text-slate-300'>{item.summary}</p>
                 </div>
-                <span className='mt-1 text-brand-600 transition group-open:rotate-90 dark:text-brand-400'>▶</span>
+                {item.bullets && <span className='mt-1 text-brand-600 transition group-open:rotate-90 dark:text-brand-400'>▶</span>}
               </summary>
               {item.bullets && (
                 <ul className='mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300'>

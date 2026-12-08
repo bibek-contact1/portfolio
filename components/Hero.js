@@ -73,7 +73,7 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className='mx-auto mt-6 max-w-3xl text-base leading-relaxed text-slate-700 sm:text-lg lg:mx-0'
           >
-            I am Bibek Sunar, a marketing graduate from Nepal, currently studying for a master&apos;s in International Business Management at the University of East London, UK. I have a strong passion for marketing, sales, and entrepreneurship, and I aim to build impactful businesses and create meaningful value through innovative ideas.
+            I am Bibek Sunar, a marketing graduate from Nepal, currently studying for an MSc in International Business Management at the University of East London, UK. I am the co-founder of N.G.C. Gaming And Technology and the founder of Himurja Skincare, and I aim to build impactful businesses and create meaningful value through innovative ideas.
           </motion.p>
 
           <motion.div

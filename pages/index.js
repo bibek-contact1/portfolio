@@ -24,7 +24,7 @@ const personSchema = {
   url: SITE_URL,
   jobTitle: 'Marketing Professional, Sales Enthusiast, and Aspiring Entrepreneur',
   description:
-    'Bibek Sunar is a marketing graduate from Nepal, currently studying for a master\'s in International Business Management at the University of East London, focused on marketing strategy, sales communication, digital marketing, entrepreneurship, and Himurja Skincare, a beauty and cosmetic brand.',
+    'Bibek Sunar is a marketing graduate from Nepal, currently studying for an MSc in International Business Management at the University of East London, co-founder of N.G.C. Gaming And Technology, focused on marketing strategy, sales communication, digital marketing, entrepreneurship, and Himurja Skincare, a beauty and cosmetic brand.',
   knowsAbout: [
     'Marketing Strategy',
     'Sales Communication',
@@ -48,6 +48,18 @@ const personSchema = {
     '@type': 'CollegeOrUniversity',
     name: 'Balkumari Campus'
   },
+  worksFor: [
+    {
+      '@type': 'Organization',
+      name: 'N.G.C. Gaming And Technology',
+      foundingDate: '2022-08-25'
+    },
+    {
+      '@type': 'Organization',
+      name: 'Himurja Skincare',
+      foundingDate: '2026'
+    }
+  ],
   email: 'mailto:bibek.contact1@gmail.com',
   telephone: '+447344847781',
   address: {

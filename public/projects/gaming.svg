@@ -1,0 +1,11 @@
+<svg width="320" height="200" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="200" rx="20" fill="#0F172A"/>
+  <path d="M104 76H216C240 76 256 96 262 124C266 144 252 156 238 148L214 132H106L82 148C68 156 54 144 58 124C64 96 80 76 104 76Z" fill="#A855F7" fill-opacity="0.14" stroke="#C084FC" stroke-width="2"/>
+  <path d="M108 104V128M96 116H120" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="204" cy="108" r="7" fill="#38BDF8"/>
+  <circle cx="222" cy="122" r="7" fill="#22C55E"/>
+  <circle cx="186" cy="122" r="7" fill="#C084FC"/>
+  <rect x="140" y="98" width="40" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.5"/>
+  <rect x="88" y="30" width="144" height="20" rx="10" fill="#A855F7" fill-opacity="0.3"/>
+  <text x="160" y="45" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial" font-size="12" font-weight="700">GAMING &amp; TECH</text>
+</svg>

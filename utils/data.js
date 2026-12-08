@@ -38,6 +38,29 @@ export const skills = [
 
 export const experiences = [
   {
+    title: 'N.G.C. Gaming And Technology - Co-Founder',
+    type: 'Co-Founder | Aug 2022 - Present',
+    image: '/projects/gaming.svg',
+    summary: 'Co-founded N.G.C. Gaming And Technology on 25 August 2022 and continue to help lead the company today.'
+  },
+  {
+    title: 'Himurja Skincare - Founder',
+    type: 'Founder | 2026 - Present',
+    image: '/demo-day/himurja-winner-cheque.jpeg',
+    summary: 'Founded Himurja Skincare, a beauty and cosmetic brand built around transparent, traceable skincare with botanical ingredients.',
+    bullets: [
+      'Leading the brand with Mahendra Parajuli as COO and Sachin Silwal as R&D Head.',
+      'Developing the first product, Himurja Overnight Recovery Elixir.',
+      'Won Demo Day 7.0 at Boston International College.'
+    ]
+  },
+  {
+    title: 'Giftsathi - Founder',
+    type: 'Founder | 2023 - 2024 | Closed',
+    image: '/projects/gift.svg',
+    summary: 'Founded and ran Giftsathi from 2023 until the business closed in 2024.'
+  },
+  {
     title: 'Prime Commercial Bank Limited - Intern, Customer Support & Operations',
     type: 'Internship | Banking | May-Jul 2024',
     image: '/projects/bank.svg',
@@ -76,7 +99,7 @@ export const experiences = [
 export const projects = [
   {
     title: 'Himurja Skincare - Beauty & Cosmetic Brand',
-    type: 'Startup Venture | Founder | Ongoing',
+    type: 'Startup Venture | Founder | 2026 - Present',
     image: '/demo-day/himurja-winner-cheque.jpeg',
     summary: 'Building Himurja as a beauty and cosmetic brand focused on transparent skincare, traceable product information, botanical ingredients, and recovery-supporting formulas.',
     bullets: [
