@@ -7,7 +7,7 @@ const aboutCards = [
   },
   {
     title: 'Education',
-    text: 'Bachelor of Business Administration (Marketing), Balkumari Campus (2024). +2 Higher Secondary Education, Gurukul Secondary School (2020). SLC (10), Nawayug English School (2018).'
+    text: 'Master\'s in International Business Management, University of East London, UK (currently studying). Bachelor of Business Administration (Marketing), Balkumari Campus (2024). +2 Higher Secondary Education, Gurukul Secondary School (2020). SLC (10), Nawayug English School (2018).'
   },
   {
     title: 'Core Interests',
@@ -51,6 +51,7 @@ export default function AboutSection() {
             I thrive at the intersection of marketing strategy and entrepreneurial execution—crafting narratives that convert, testing lean experiments, and building trust-driven relationships with customers and partners.
           </p>
           <div className='flex flex-wrap gap-3'>
+            <span className='subtle-pill'>Master&apos;s in International Business Management</span>
             <span className='subtle-pill'>BBA (Marketing)</span>
             <span className='subtle-pill'>Audience research first</span>
             <span className='subtle-pill'>Sales communication</span>

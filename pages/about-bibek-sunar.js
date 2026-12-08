@@ -16,7 +16,11 @@ const aboutSchema = {
     '@type': 'Person',
     name: 'Bibek Sunar',
     jobTitle: 'Marketing Professional',
-    knowsAbout: ['Marketing', 'Sales', 'Digital Marketing', 'Entrepreneurship'],
+    knowsAbout: ['Marketing', 'Sales', 'Digital Marketing', 'Entrepreneurship', 'International Business Management'],
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'University of East London'
+    },
     image: SITE_URL + PERSON_IMAGE_PATH,
     address: {
       '@type': 'PostalAddress',
@@ -58,7 +62,7 @@ export default function AboutBibekSunarPage() {
           <p className='section-kicker'>Profile</p>
           <h1 className='font-heading text-4xl font-bold text-slate-900 dark:text-white'>About Bibek Sunar</h1>
           <p className='mt-4 text-lg leading-relaxed text-slate-700 dark:text-slate-200'>
-            Bibek Sunar is a marketing professional from Bharatpur-6, Nepal. He holds a Bachelor of Business Administration (Marketing) from Balkumari Campus (2024) and is passionate about marketing strategy, sales communication, and building ventures that create value.
+            Bibek Sunar is a marketing professional from Bharatpur-6, Nepal. He is currently studying for a master&apos;s in International Business Management at the University of East London, UK. He holds a Bachelor of Business Administration (Marketing) from Balkumari Campus (2024) and is passionate about marketing strategy, sales communication, and building ventures that create value.
           </p>
           <p className='mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300'>
             Online, he may also be searched as Bibek or bibeksunar.
@@ -101,6 +105,7 @@ export default function AboutBibekSunarPage() {
           <section className='glass-card'>
             <h2 className='text-xl font-semibold text-slate-900 dark:text-white'>Education</h2>
             <ul className='mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300'>
+              <li><strong>Master&apos;s in International Business Management</strong> - University of East London, UK (currently studying)</li>
               <li><strong>BBA (Marketing)</strong> - Balkumari Campus, Narayangarh (2024)</li>
               <li><strong>+2 Higher Secondary</strong> - Gurukul Secondary School (2020)</li>
               <li><strong>SLC (10)</strong> - Nawayug English School (2018)</li>
